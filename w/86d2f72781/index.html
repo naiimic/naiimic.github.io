@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;background:#171717}
 (async()=>{const t=document.getElementById('t'),bar=document.getElementById('bar'),fill=document.getElementById('fill'),broom=document.getElementById('broom');
 const set=p=>{const x=Math.max(0,Math.min(1,p));fill.style.width=(x*100)+'%';broom.style.left=(x*100)+'%';t.textContent=x<1?'Loading… '+Math.round(x*100)+'%':'Opening…'};
 try{const k=location.hash.slice(1);if(!/^[0-9a-f]{32}$/.test(k)){bar.hidden=true;t.textContent='Nothing here.';return}
-const res=await fetch('d.bin?v=c4be5c44');if(!res.ok||!res.body)throw 0;
+const res=await fetch('d.bin?v=69d635ac');if(!res.ok||!res.body)throw 0;
 const len=+res.headers.get('content-length')||0;if(!len)bar.classList.add('unk');
 const reader=res.body.getReader(),chunks=[];let got=0;
 while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.byteLength;if(len)set(got/len*.92)}
